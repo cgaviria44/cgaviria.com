@@ -11,7 +11,7 @@
 #   cloudtools  AWS CLI v2, session-manager-plugin, kubectl, k9s, gh, yq, croc, mtr, nmap, ansible,
 #               gping, tree, bandwhich y graphviz + 'diagrams' (venv en ~/.venvs/diagrams)
 #   wireguard  cliente WireGuard (wireguard-tools); importa un .conf a NetworkManager si pasas WG_CONF
-#   network  puente br0 sobre eth0 con IP fija (acceso de emergencia por cable)
+#   network  wifi sin ahorro de energia + puente br0 sobre eth0 con IP fija (acceso de emergencia por cable)
 #   chr      MikroTik CHR arm64 en KVM con 2 WAN: cable (ether1) y wifi/NAT (ether2)
 #
 # Idempotente: se puede volver a ejecutar. No instala Kali todavia.
@@ -527,12 +527,37 @@ step_wireguard() {
 step_network() {
   say "Puente br0 con IP fija sobre eth0 (acceso de emergencia por cable)"
   have nmcli && systemctl is-active --quiet NetworkManager || die "se necesita NetworkManager activo (viene con Raspberry Pi OS)"
+
+  # Ahorro de energia del wifi (brcmfmac lo trae activado): el chip duerme y el trafico ENTRANTE
+  # (SSH, mDNS de pi5.local) se retrasa o se pierde -> sesiones lentas que se congelan a ratos.
+  # wifi.powersave = 2 lo apaga para todos los perfiles wifi que no digan otra cosa.
+  local ps_conf=/etc/NetworkManager/conf.d/wifi-powersave-off.conf
+  if [ "$(cat "$ps_conf" 2>/dev/null)" = "$(printf '[connection]\nwifi.powersave = 2')" ]; then
+    ok "ahorro de energia del wifi ya desactivado ($ps_conf)"
+  else
+    printf '[connection]\nwifi.powersave = 2\n' | sudo install -D -m 644 /dev/stdin "$ps_conf"
+    sudo nmcli general reload conf
+    ok "ahorro de energia del wifi desactivado ($ps_conf)"
+  fi
+  # en caliente, sin reconectar (el perfil activo solo relee la config al reconectarse)
+  if ip link show wlan0 >/dev/null 2>&1 && have iw; then
+    sudo iw dev wlan0 set power_save off 2>/dev/null || true
+  fi
+
   ip link show eth0 >/dev/null 2>&1 || die "no existe eth0"
 
   # Salvaguarda: meter eth0 en un puente sin DHCP te deja sin SSH si entras por el cable
   local via=""
-  [ -n "${SSH_CONNECTION:-}" ] && via="$(ip -o route get "${SSH_CONNECTION%% *}" 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -1)"
-  [ -n "$via" ] || via="$(ip -o route get 1.1.1.1 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -1)"
+  # una IPv6 de enlace local (fe80::...%wlan0, lo que suele dar pi5.local) trae la interfaz tras el '%'
+  # y 'ip route get' la rechaza: se toma la interfaz de ahi. '|| true' evita que pipefail aborte el paso.
+  if [ -n "${SSH_CONNECTION:-}" ]; then
+    local peer="${SSH_CONNECTION%% *}"
+    case "$peer" in
+      *%*) via="${peer##*%}" ;;
+      *)   via="$(ip -o route get "$peer" 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -1 || true)" ;;
+    esac
+  fi
+  [ -n "$via" ] || via="$(ip -o route get 1.1.1.1 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -1 || true)"
   if [ "$via" = eth0 ] && [ "$FORCE_NET" != 1 ]; then
     die "estas conectado por eth0: este paso te cortaria la sesion. Conectate por wifi (o consola) o usa FORCE_NET=1"
   fi
