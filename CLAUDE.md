@@ -56,19 +56,27 @@ The `.mjs` scripts can't run. Regenerate PDFs with Chrome + Python instead (Chro
 - **Header title:** EN `Cloud Engineer & Cloud Architect · AWS · Cloud-Native Core Banking · Data Platforms · Kubernetes · IaC & GitOps · FinOps · SRE · Networking`; ES uses the same with *Core bancario cloud-native · Plataformas de datos · IaC y GitOps · Redes*. Never put an "@" before GFT anywhere.
 - AWS Cloud Practitioner is **expired** — not listed.
 
+## Public profiles (keep in sync with the CV)
+- **LinkedIn** `linkedin.com/in/cgaviria44`: primary profile in English plus a secondary Spanish profile. Updated 11/dec/2026 from Claude web; LinkedIn has no edit API, so changes need the browser (Claude in Chrome) or the user pasting the text.
+- **GitHub** `github.com/cgaviria44`: profile README in the public repo `cgaviria44/cgaviria44`. Bio, company (`GFT Technologies`, no "@"), website `https://cv.cgaviria.com`, LinkedIn link and pinned repos (`cgaviria.com`, `assessment-cc-agentic-devops-terraform-sr-01`, `VPC2T-tf`). The other public repos are archived (read-only, descriptions can't be edited).
+- **Gists:** the 5 public LatinNet gists were deleted 11/dec/2026 (backup in `~/docs/gists-backup-2026-12-11/` on the Pi). One secret copy of `reporte-lentitud-perdida.md` remains. Never publish client reports as public gists.
+- **Open — waiting on the user:** "Negocios NEX" (CV) vs "Evendi Digital" (LinkedIn); TikAcademy end date (CV Dec 2023 vs LinkedIn Dec 2025); "Cisco CCNA Industrial" (CV) vs "CCNA" (LinkedIn/README). `cover-letter.html` still presents Cuemby as the most recent role.
+
 ## Technical skills reference (for accurate CV updates)
 
 | Area | Tools / Technologies |
 |------|---------------------|
-| Cloud | AWS (SAA-C03, CLF), GCP, Azure, CIVO, Equinix Metal, DigitalOcean |
-| Kubernetes | Talos Linux, Cilium (eBPF), Rook Ceph, Velero, KubeVirt, Helm, ingress, service mesh, load balancers, Telepresence, etcd |
+| Cloud | AWS (SAA-C03) — multi-account Landing Zone, EKS, Aurora, MSK, WAF; GCP, Azure, CIVO, Equinix Metal, DigitalOcean |
+| Kubernetes | KCNA, Talos Linux, Cilium (eBPF), Rook Ceph, Velero, KubeVirt, Helm, Argo CD (hub-spoke GitOps), Istio, ingress, load balancers, Telepresence, etcd |
 | Virtualization | KVM, Proxmox, VMware vCenter, OpenStack, KubeVirt, Apache CloudStack |
 | Baremetal provisioning | MAAS (Canonical), Tinkerbell, Seeder Harvester, PXE, cloud-init |
 | IaC / Automation | Terraform, OpenTofu, Terragrunt, Ansible, CloudFormation, ArgoCD, GitOps, Walrus, Sveltos |
-| CI/CD | Jenkins, GitHub Actions, GitLab CI, AWS CodePipeline/CodeBuild/CodeDeploy |
+| CI/CD | GitHub Actions and Azure DevOps with OIDC, Jenkins, GitLab CI, AWS CodePipeline/CodeBuild/CodeDeploy |
 | Observability | Prometheus, Grafana, Loki, Jaeger, Tempo, OpenTelemetry, AlertManager (→ Slack, Teams, PagerDuty) |
 | Windows / Microsoft | Windows Server, Active Directory, DNS, GPOs, disk quotas, remote access (RDP/VPN), AD migrations, Entra ID (Azure AD), Microsoft Security, firewall, hardening |
 | Security | Firewalls, UTM, WAF (Cloudflare), VPNs (IPsec, WireGuard, OpenVPN, Tailscale, mesh), Wazuh (SIEM/audits), Trivy, Kube-bench, GitGuardian, SSL/TLS, IAM hardening, Cisco Cybersecurity Essentials |
+| Data platform | Lakehouse with CDC, AWS Glue, Apache Iceberg, Lake Formation, QuickSight; medallion architecture, customer master |
+| FinOps & reliability | SLIs/SLOs, DR testing (~1 h RTO), up to 70% lower non-production cost |
 | Compliance | Vanta (SOC 2, continuous compliance, evidence automation) |
 | Storage & DR | Rook Ceph, TrueNAS, OpenEBS, Mayastor, MinIO (object & block), RAID, Velero, DR/DRP multi-region |
 | Self-hosted | Nextcloud (installation, configuration, administration) |
