@@ -26,6 +26,9 @@ Bilingual CV site (EN/ES) for Christian Camilo Gaviria Castro, deployed on Cloud
 - Chrome flags: `--print-to-pdf-no-header --no-pdf-header-footer` to suppress URL footer
 - `gen_pdf.mjs` reads `index.html`, extracts I18N, renders both languages to `/tmp/cv_en_static.html` and `/tmp/cv_es_static.html`, then generates PDFs
 
+### On the Pi 5 (no Node, no Chrome on the host)
+Use the Playwright Docker image (`mcr.microsoft.com/playwright:v1.58.2-noble`, arm64, has Node + Chromium): copy `gen_pdf.mjs`, set `PROJECT = '/work'`, replace the Chrome path with `/ms-playwright/chromium_headless_shell-1208/chrome-linux/headless_shell` and the flags with `--no-sandbox --disable-gpu --disable-dev-shm-usage` (the full `chrome` binary with `--headless=new` **hangs forever**), then `docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work -v <copy>:/gen.mjs:ro <image> node /gen.mjs`. No `pdfinfo` on the host: check page count with `pypdf` in `python:3.12-slim`.
+
 ### If Node.js is NOT installed (no `node` on PATH)
 The `.mjs` scripts can't run. Regenerate PDFs with Chrome + Python instead (Chrome and `python3` are available):
 - **CV** (`cv_en.pdf` / `cv_es.pdf`): let Chrome execute the page JS and dump the rendered DOM, then print that. For each `lang` in `en`/`es`:
@@ -44,12 +47,14 @@ The `.mjs` scripts can't run. Regenerate PDFs with Chrome + Python instead (Chro
 ## CV content guidelines
 - Keep EN and ES in sync — every change in one language must be mirrored in the other
 - Avoid literal translations in ES — adapt naturally
-- **Current role: GFT Technologies** (Cloud Specialist / Cloud Engineer, DevOps team, since Jul 2026, Hybrid · Medellín, on the "Garantías y Cartera" financial-services initiative). The `profileText` (EN/ES) must lead with GFT as the **current** role and present **Cuemby** as the **previous** role. Keep both languages in sync.
+- **Current role: GFT Technologies — Cloud Engineer & Cloud Architect** (since Jul 2026, Hybrid · Medellín): AWS architecture of a new digital financial entity for a Colombian banking group (Landing Zone, Thought Machine Vault on EKS/Aurora/MSK, lakehouse, FinOps up to 70%, DR ~1 h RTO). **Never name the "Garantías y Cartera" initiative.** The `profileText` (EN/ES) must lead with GFT as the **current** role and present **Cuemby** as the **previous** role.
+- **Source of truth is LinkedIn** (synced 11/dec/2026): CV, LinkedIn (EN + ES profile) and the GitHub profile README (`cgaviria44/cgaviria44`) must say the same thing. Change one → change the others.
 - **Years of experience: 10+ years** — used in the CV profile (`profileText`, EN/ES) and the cover letter body ("over 10 years" / "más de 10 años"); keep all four in sync
 - Salary expectation: $15,000,000 COP/month with all legal benefits
 - English level: B2 Upper Intermediate — EF SET certificate 59/100, awarded 2026-05-27 (https://cert.efset.org/es/XndquY)
 - **References section removed** — not standard for US market; available on request
-- **Header title (same for EN and ES):** `Sr. Cloud & Security Reliability Engineer & Technical Leader · DevSecOps · Kubernetes · AWS · Cloud-Native · Linux · Windows · Platform Engineering · GitOps · Terraform · IPv6`
+- **Header title:** EN `Cloud Engineer & Cloud Architect · AWS · Cloud-Native Core Banking · Data Platforms · Kubernetes · IaC & GitOps · FinOps · SRE · Networking`; ES uses the same with *Core bancario cloud-native · Plataformas de datos · IaC y GitOps · Redes*. Never put an "@" before GFT anywhere.
+- AWS Cloud Practitioner is **expired** — not listed.
 
 ## Technical skills reference (for accurate CV updates)
 
@@ -78,7 +83,7 @@ Listed most-recent first; ongoing freelance/project-based entries follow the mai
 
 | # | EN title | Company | Period | Key bullets added / notes |
 |---|----------|---------|--------|--------------------------|
-| 1 | Cloud Specialist / Cloud Engineer — DevOps | GFT Technologies | Jul 2026 — Present (**current role**) | Hybrid · Medellín; DevOps team on the "Garantías y Cartera" (guarantees & loan-portfolio) financial-services initiative. Stack: AWS, Kubernetes, OpenTofu, Terraform, Terragrunt, CI/CD |
+| 1 | Cloud Engineer & Cloud Architect | GFT Technologies | Jul 2026 — Present (**current role**) | 7 bullets mirroring LinkedIn: Landing Zone, core banking (Vault on EKS/Aurora/MSK, Argo CD hub-spoke), lakehouse, IaC + CI/CD with OIDC, security, SLO/DR/FinOps, ADRs |
 | 2 | Senior Site Reliability Engineer — Cloud & Security | Cuemby | Apr 2023 — May 2026 (**finished**) | Talos Linux, OpenStack, MAAS/Tinkerbell/Harvester, TrueNAS/OpenEBS/Mayastor/MinIO, Wazuh/Trivy/Kube-bench, AlertManager→Slack/Teams/PagerDuty, Vanta, Netris, Telepresence, Nextcloud, GitHub Issues/Projects + DOFA matrices, marketplace video tutorials (n8n, OpenClaw, WordPress, MySQL, etc.) |
 | 3 | Cloud Engineer | Negocios NEX | Oct 2019 — Dec 2025 (**finished**) | project-based; backup & DR strategy bullet |
 | 4 | Infrastructure Engineer | Smart Town SAS | 2019 — Dec 2025 (**finished**) | freelance ISP; DNS server with DNSSEC, DoH, DoT |
