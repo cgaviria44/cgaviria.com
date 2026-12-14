@@ -216,6 +216,8 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""
 # syntax-highlighting desactivado: en algunas terminales por SSH el redibujado sale roto
+# sugerencias en gris claro y subrayado: se distinguen del cursor en terminales web (Guacamole)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=250,underline"
 plugins=(git z history zsh-autosuggestions)
 source $ZSH/oh-my-zsh.sh
 
